@@ -1,0 +1,637 @@
+/* Windows 95 temasi - BlackBerry OS 5 uyumlu stil: yalnizca CSS 2.1
+   (degisken, flexbox, media query, gradient, fixed/sticky yok; kenarlar 2 renkli "bevel")
+   Gunduz modu = klasik Windows 95 (turkuaz masaustu, gri pencere, mavi baslik, beyaz alan)
+   Gece modu   = Windows 95 "Siyah" semasi (koyu masaustu, koyu gri pencere, siyah alan)
+   Simgeler: ../img/*.gif (16x16). Gorsel yuklenmezse yalniz simge gorunmez, yapi bozulmaz.
+
+   Renk tablosu
+   gunduz : masaustu #008080  yuzey #c0c0c0  isik #ffffff  golge #404040/#808080  baslik #000080  alan #ffffff
+   gece   : masaustu #002828  yuzey #2e2e2e  isik #6b6b6b  golge #000000          baslik #000080  alan #000000
+
+   Yazi tipi: Win95 "MS Sans Serif" -> cihazda yoksa Microsoft Sans Serif / Tahoma / Verdana / Arial.
+   Sabit aralikli: Fixedsys / Lucida Console / Courier New. (OS 5 ve Symbian @font-face
+   desteklemez; cihazin kendi yazi tipini kullanir, bu yuzden yalniz sistem fontlari listelenir.) */
+
+body{margin:0;padding:2px;background:#008080;color:#000000;font-family:"MS Sans Serif","Microsoft Sans Serif",Tahoma,Verdana,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5}
+body.dark{background:#002828;color:#ffffff}
+
+/* ana pencere: ust bolum = tum yerlesim tablosu */
+table.layout{width:100%;margin:0;border-collapse:separate;border-spacing:0;table-layout:auto;background:transparent;border:0}
+/* (gece modunda yerlesim tablosu da saydam: masaustu rengi gorunur) */
+table.layout td{vertical-align:top}
+
+/* icerik alani: gomuk (sunken) beyaz / siyah zemin */
+.main{padding:6px 8px 24px 8px;background:#ffffff;color:#000000;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+body.dark .main{background:#000000;color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000}
+
+/* basliklar: h1 = pencere baslik cubugu */
+h1{font-size:20px;line-height:1.2;margin:10px 0 10px 0;padding:5px 62px 5px 8px;font-weight:bold;background:#000080 url(../img/tb_btns.gif) no-repeat right 50%;color:#ffffff}
+h2{font-size:20px;line-height:1.25;margin:22px 0 8px 0;padding:0 0 4px 0;border-bottom:2px groove #808080;font-weight:bold;color:#000080}
+h3{font-size:17px;margin:16px 0 4px 0;font-weight:bold;text-decoration:underline}
+body.dark h2{color:#ffff00;border-bottom:2px groove #808080}
+
+p{margin:6px 0 10px 0}
+ul,ol{margin:6px 0 10px 0;padding-left:26px}
+li{margin:3px 0}
+
+/* baglantilar: klasik mavi / secili = lacivert zemin */
+a{color:#0000ff;text-decoration:underline;font-weight:bold}
+a:hover,a:focus{background:#000080;color:#ffffff}
+body.dark a{color:#00ffff}
+body.dark a:hover,body.dark a:focus{background:#ffff00;color:#000000}
+
+/* ust cubuk: geri baglantisi (arac cubugu gorunumu) */
+.top{margin:0 0 8px 0;padding:5px 6px;background:#c0c0c0;border:1px solid #808080;border-color:#ffffff #808080 #808080 #ffffff;font-size:15px}
+body.dark .top{background:#2e2e2e;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+
+/* dugmeler: kabarik (raised) Windows 95 dugmesi */
+.themebar{margin:0 0 10px 0}
+a.themebtn{display:block;text-align:center;padding:8px 6px;background:#c0c0c0;color:#000000;font-size:16px;font-weight:bold;text-decoration:none;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+a.themebtn:hover,a.themebtn:focus{background:#000080;color:#ffffff}
+a.themebtn:active{border-color:#404040 #ffffff #ffffff #404040;padding:9px 5px 7px 7px}
+a.themebtn:focus{outline:1px dotted #000000}
+body.dark a.themebtn{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+body.dark a.themebtn:hover,body.dark a.themebtn:focus{background:#ffff00;color:#000000}
+body.dark a.themebtn:active{border-color:#000000 #6b6b6b #6b6b6b #000000}
+/* gece/gunduz etiketleri (+ simge) */
+.lbl-day{display:none}
+body.dark .lbl-day{display:inline}
+body.dark .lbl-night{display:none}
+.lbl-night{padding:1px 0 1px 18px;background:transparent url(../img/moon.gif) no-repeat 0 50%}
+.lbl-day{padding:1px 0 1px 18px;background:transparent url(../img/sun.gif) no-repeat 0 50%}
+.lbl-mhide,.lbl-mshow{padding:1px 0 1px 22px;background:transparent url(../img/start.gif) no-repeat 0 50%}
+
+/* arama: grup kutusu + gomuk metin kutusu */
+.search-wrap{margin:12px 0 16px 0;padding:8px;background:#c0c0c0;color:#000000;border:2px groove #808080}
+body.dark .search-wrap{background:#2e2e2e;color:#ffffff}
+.search-wrap label{display:block;font-weight:bold;margin:0 0 4px 0}
+.search-wrap input{width:90%;font-size:16px;padding:4px;font-family:"MS Sans Serif","Microsoft Sans Serif",Tahoma,Verdana,Arial,Helvetica,sans-serif;background:#ffffff;color:#000000;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+body.dark .search-wrap input{background:#000000;color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000}
+.search-meta{margin:6px 0 0 0;font-size:14px}
+.empty-state{display:none;margin:10px 0;padding:8px;border:1px dotted #000000}
+body.dark .empty-state{border:1px dotted #ffffff}
+.empty-state.visible{display:block}
+
+/* kutular: formul = gri panel + lacivert serit; not = sari "ipucu" kutusu + bilgi simgesi */
+.formula{margin:10px 0;padding:8px 10px;background:#c0c0c0;color:#000000;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080;border-left:6px solid #000080;font-weight:bold}
+body.dark .formula{background:#2e2e2e;color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000;border-left:6px solid #00ffff}
+.note{margin:10px 0;padding:8px 10px 8px 34px;border:1px solid #000000;background:#ffffe1 url(../img/info.gif) no-repeat 9px 9px;color:#000000}
+body.dark .note{border:1px solid #ffff00;background:#1a1a1a url(../img/info.gif) no-repeat 9px 9px;color:#ffffff}
+
+/* tablolar: gri baslik hucreleri, ince gri izgara */
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{font-family:"MS Sans Serif","Microsoft Sans Serif",Tahoma,Verdana,Arial,Helvetica,sans-serif}
+th,td{border:1px solid #808080;padding:5px 6px;text-align:left;vertical-align:top}
+th{background:#c0c0c0;color:#000000;font-weight:bold;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+body.dark th,body.dark td{border:1px solid #808080}
+body.dark th{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+
+/* sorular ve cozum gosterme */
+.q{margin:14px 0;padding:8px 10px;border:2px groove #808080}
+.q p{margin:2px 0 8px 0}
+.ans{font-weight:bold;text-decoration:underline}
+.sol{margin:6px 0 0 0}
+a.solbtn{display:inline-block;padding:4px 10px;background:#c0c0c0;color:#000000;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff;font-size:15px;text-decoration:none}
+a.solbtn:hover,a.solbtn:focus{background:#000080;color:#ffffff}
+a.solbtn:active{border-color:#404040 #ffffff #ffffff #404040;padding:5px 9px 3px 11px}
+a.solbtn:focus{outline:1px dotted #000000}
+body.dark a.solbtn{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+body.dark a.solbtn:hover,body.dark a.solbtn:focus{background:#ffff00;color:#000000}
+.solbody{margin:8px 0 0 0;padding:8px 0 0 0;border-top:1px dotted #808080}
+.solbtn .s2{display:none}
+/* JS varsa cozum gizli, yoksa hep acik kalir */
+body.js .solbody{display:none}
+body.js .open .solbody{display:block}
+body.js .open .solbtn .s1{display:none}
+body.js .open .solbtn .s2{display:inline}
+
+/* onceki / sonraki: genis dugmeler */
+.pager{margin:24px 0 0 0}
+.pager a{display:block;margin:8px 0;padding:10px 8px;background:#c0c0c0;color:#000000;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff;text-decoration:none}
+.pager a:hover,.pager a:focus{background:#000080;color:#ffffff}
+.pager a:active{border-color:#404040 #ffffff #ffffff #404040}
+body.dark .pager a{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+body.dark .pager a:hover,body.dark .pager a:focus{background:#ffff00;color:#000000}
+
+/* konu listesi: her konu = kabarik panel + belge simgesi */
+ul.toc{list-style:none;margin:6px 0;padding:0}
+ul.toc li{margin:8px 0;padding:8px 10px 8px 36px;background:#c0c0c0 url(../img/doc.gif) no-repeat 11px 11px;color:#000000;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+body.dark ul.toc li{background:#2e2e2e url(../img/doc.gif) no-repeat 11px 11px;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+ul.toc li.hidden{display:none}
+ul.toc a{font-size:17px}
+ul.toc span{display:block;margin:2px 0 0 0;font-size:14px}
+
+.totop{margin:24px 0 0 0;text-align:center}
+
+/* ---- ek Win95 ogeleri: yatay cizgi, kod, tus, form dugmeleri, durum cubugu ---- */
+hr{height:0;margin:14px 0;border:0;border-top:1px solid #808080;border-bottom:1px solid #ffffff;overflow:hidden}
+body.dark hr{border-top:1px solid #000000;border-bottom:1px solid #6b6b6b}
+pre,code,kbd,samp,tt{font-family:"Fixedsys","Lucida Console","Courier New",Courier,monospace;font-size:14px}
+pre{margin:10px 0;padding:6px 8px;background:#ffffff;color:#000000;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080;overflow:auto;line-height:1.3}
+body.dark pre{background:#000000;color:#c0c0c0;border-color:#000000 #6b6b6b #6b6b6b #000000}
+kbd{padding:0 4px;background:#c0c0c0;color:#000000;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+body.dark kbd{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+blockquote{margin:10px 0;padding:4px 10px;border-left:4px solid #808080}
+input,textarea,select,button{font-family:"MS Sans Serif","Microsoft Sans Serif",Tahoma,Verdana,Arial,Helvetica,sans-serif;font-size:16px}
+button,input.btn{padding:4px 12px;background:#c0c0c0;color:#000000;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+button:active{border-color:#404040 #ffffff #ffffff #404040}
+body.dark button,body.dark input.btn{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+textarea{background:#ffffff;color:#000000;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+body.dark textarea{background:#000000;color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000}
+/* arama sonuc sayisi = durum cubugu (gomuk, tek satir) */
+.search-meta{padding:1px 4px;border:1px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+body.dark .search-meta{border-color:#000000 #6b6b6b #6b6b6b #000000}
+/* sayfa basina don = kabarik dugme */
+.totop a{display:inline-block;padding:4px 14px;background:#c0c0c0;color:#000000;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff;text-decoration:none;font-weight:normal}
+.totop a:hover,.totop a:focus{background:#000080;color:#ffffff}
+.totop a:active{border-color:#404040 #ffffff #ffffff #404040}
+body.dark .totop a{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+body.dark .totop a:hover,body.dark .totop a:focus{background:#ffff00;color:#000000}
+
+/* SVG sekiller (OS 5 gostermez, yeni tarayicilarda tema rengini alir) */
+svg{color:#000000}
+body.dark svg{color:#ffffff}
+
+/* ======================================================================
+   ikra blog - Windows 95 yerlesimi: gorev cubugu (ust), Baslat menusu (sol), Gezgin pencereleri (sag)
+   Yalniz CSS 2.1 (BlackBerry OS 5 / Symbian uyumlu): gradient, calc, media query, fixed yok.
+   Gorev cubugu ve Baslat menusu ../img/*.gif simgeleri kullanir.
+   ====================================================================== */
+
+/* ---- gorev cubugu ---- */
+div.tbw{margin:0}
+table.tbar{width:100%;margin:0;border-collapse:separate;border-spacing:0;table-layout:auto;background:#c0c0c0;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+body.dark table.tbar{background:#2e2e2e;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+body table.tbar td{border:0;padding:6px 3px;vertical-align:middle;background:transparent;font-size:14px}
+body table.tbar td.tbs{width:1%;padding-left:3px;white-space:nowrap}
+body table.tbar td.tbb{width:100%;padding:4px 3px}
+body table.tbar td.tbx{width:190px;padding:0}
+body table.tbar td.tbr{width:1%;padding-right:3px;white-space:nowrap}
+body table.tbar td.tbg{width:6px;padding:3px 3px}
+div.grip{width:2px;height:24px;margin:0;border:1px solid #808080;border-color:#ffffff #808080 #808080 #ffffff}
+div.tray{padding:4px 8px;font-size:14px;line-height:18px;color:#000000;border:1px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+body.dark div.tray{color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000}
+/* gorev dugmeleri: kabarik; "acik" olan = cokuk (noktali zemin) */
+table.tbar a.tbtn{display:block;padding:11px 9px;line-height:20px;font-size:14px;font-weight:normal;text-decoration:none;white-space:nowrap;overflow:hidden;background:#c0c0c0;color:#000000;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+body.dark table.tbar a.tbtn{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+table.tbar a.tbtn:hover,table.tbar a.tbtn:focus{background:#c0c0c0;color:#000000}
+body.dark table.tbar a.tbtn:hover,body.dark table.tbar a.tbtn:focus{background:#2e2e2e;color:#ffffff}
+table.tbar a.tbtn:focus{outline:1px dotted #000000}
+table.tbar a#tb-menu,table.tbar a#tb-start.on{font-weight:bold;background:#c0c0c0 url(../img/check.gif);color:#000000;border-color:#404040 #ffffff #ffffff #404040}
+body.dark table.tbar a#tb-menu,body.dark table.tbar a#tb-theme,body.dark table.tbar a#tb-start.on{font-weight:bold;background:#1a1a1a;color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000}
+body.nomenu table.tbar a#tb-menu{font-weight:normal;background:#c0c0c0;color:#000000;border-color:#ffffff #404040 #404040 #ffffff}
+body.dark.nomenu table.tbar a#tb-menu{font-weight:normal;background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+table.tbar a#tb-theme{font-weight:normal}
+body.dark table.tbar a#tb-theme{font-weight:bold}
+table.tbar a.dis,body.dark table.tbar a.dis{color:#808080}
+/* dugme simgeleri */
+.lbl-home{padding:1px 0 1px 18px;background:transparent url(../img/home.gif) no-repeat 0 50%}
+.lbl-day{display:none}
+body.dark .lbl-day{display:inline}
+body.dark .lbl-night{display:none}
+.lbl-night{padding:1px 0 1px 18px;background:transparent url(../img/moon.gif) no-repeat 0 50%}
+.lbl-day{padding:1px 0 1px 18px;background:transparent url(../img/sun.gif) no-repeat 0 50%}
+.lbl-mhide,.lbl-mshow{padding:1px 0 1px 22px;background:transparent url(../img/start.gif) no-repeat 0 50%}
+.lbl-mshow{display:none}
+body.nomenu .lbl-mshow{display:inline}
+body.nomenu .lbl-mhide{display:none}
+
+/* ---- sol menu: Baslat menusu ---- */
+body table.layout td.side{width:262px;padding:0 4px 0 0;border:0;background:transparent}
+body table.layout td.content{padding:0;border:0}
+body.nomenu table.layout td.side{display:none}
+body.menuonly table.layout td.side{width:auto;padding:0}
+body.menuonly table.layout td.content{display:none}
+table.smt{width:100%;margin:0;border-collapse:separate;border-spacing:0;background:#c0c0c0;border:2px solid #ffffff;border-color:#ffffff #000000 #000000 #ffffff}
+body.dark table.smt{background:#2e2e2e;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+body table.smt td{border:0;padding:0;vertical-align:top;background:transparent}
+body table.smt td.smstrip{display:none}
+body table.smt td.smitems{padding:3px}
+a.smi{display:block;margin:0;padding:20px 6px 20px 56px;line-height:20px;font-size:15px;font-weight:normal;text-decoration:none;color:#000000;background-color:transparent;background-repeat:no-repeat;background-position:8px 50%}
+body.dark a.smi{color:#ffffff}
+a.smi:hover,a.smi:focus,a.smi.cur,body.dark a.smi:hover,body.dark a.smi:focus,body.dark a.smi.cur{background-color:#000080;color:#ffffff}
+/* hover/focus/secili halde de ikon tekrar etmesin, sabit konumda kalsin (genel a:hover 'background' kisaltmasi bunu sifirlamasin) */
+body table.smt a.smi,body table.smt a.smi:hover,body table.smt a.smi:focus,body table.smt a.smi:active,body table.smt a.smi.cur,body.dark table.smt a.smi:hover,body.dark table.smt a.smi:focus,body.dark table.smt a.smi.cur{background-repeat:no-repeat;background-position:10px 50%;background-attachment:scroll}
+body table.smt a.smi:hover,body table.smt a.smi:focus,body table.smt a.smi.cur,body.dark table.smt a.smi:hover,body.dark table.smt a.smi:focus,body.dark table.smt a.smi.cur{background-color:#000080;color:#ffffff}
+a.smi.prof{font-weight:bold;padding-top:21px;padding-bottom:21px}
+div.smsep{height:0;margin:3px 2px;border-top:1px solid #808080;border-bottom:1px solid #ffffff;overflow:hidden;font-size:1px;line-height:1px}
+body.dark div.smsep{border-top-color:#000000;border-bottom-color:#6b6b6b}
+span.sar{float:right;width:4px;height:7px;margin:7px 4px 0 0;overflow:hidden;font-size:1px;line-height:7px;background:transparent url(../img/arrow.gif) no-repeat 0 0}
+body.dark span.sar{background-image:url(../img/arrow_w.gif)}
+a.smi:hover span.sar,a.smi:focus span.sar,a.smi.cur span.sar{background-image:url(../img/arrow_w.gif)}
+
+/* ---- pencereler (Gezgin + icerik sayfalari) ---- */
+.xw{margin:0 0 6px 0;padding:2px;background:#c0c0c0;color:#000000;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+body.dark .xw{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+table.xt{width:100%;margin:0;border-collapse:collapse;background:#000080}
+body table.xt td{border:0;padding:2px 3px;background:transparent;color:#ffffff;vertical-align:middle}
+body table.xt td.xti{width:20px;padding-left:4px}
+body table.xt td.xtt{font-size:15px;line-height:1.2;font-weight:bold}
+body table.xt td.xb{width:20px;padding:2px 2px 2px 0}
+.xin table.xt{background:#808080}
+body.dark .xin table.xt{background:#404040}
+table.xt a.xl{display:block;padding:3px 0;color:#c0c0c0;text-decoration:none}
+table.xt a.xl:hover,table.xt a.xl:focus{background:transparent;color:#ffffff;text-decoration:underline}
+.xw a.wbtn{margin:0;padding:0}
+.xad{margin:3px 0 0 0}
+table.xa{width:100%;margin:0;border-collapse:collapse}
+body table.xa td{border:0;padding:2px 3px;vertical-align:middle;background:transparent;font-size:14px;color:#000000}
+body.dark table.xa td{color:#ffffff}
+body table.xa td.xal{width:1%;white-space:nowrap}
+body table.xa td.xau{width:1%;white-space:nowrap}
+div.xaf{padding:3px 5px;font-size:14px;line-height:1.35;background:#ffffff;color:#000000;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+body.dark div.xaf{background:#000000;color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000}
+div.xaf a{font-weight:normal}
+a.xbtn{display:block;padding:4px 8px;font-size:14px;font-weight:normal;text-decoration:none;white-space:nowrap;background:#c0c0c0;color:#000000;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+a.xbtn:hover,a.xbtn:focus{background:#000080;color:#ffffff}
+a.xbtn:active{border-color:#404040 #ffffff #ffffff #404040}
+body.dark a.xbtn{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+body.dark a.xbtn:hover,body.dark a.xbtn:focus{background:#000080;color:#ffffff}
+.xbd{margin:3px 0 0 0;padding:6px;background:#ffffff;color:#000000;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+body.dark .xbd{background:#000000;color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000}
+.xbd.xbl{padding:0}
+.xst{margin:3px 0 0 0;padding:2px 6px;font-size:13px;line-height:1.3;border:1px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+body.dark .xst{border-color:#000000 #6b6b6b #6b6b6b #000000}
+.xw.min .xbd,.xw.min .xad,.xw.min .xst{display:none}
+p.hello{margin:4px 4px 8px 4px;font-size:15px}
+p.rline{margin:8px 4px 4px 4px;font-size:15px}
+p.empty{margin:4px;font-size:15px}
+/* klasor = buyuk simge (yuzen kutular; eski tarayicilarda da calisir) */
+div.icgrid{margin:0;padding:0}
+a.ic{float:left;width:84px;height:94px;overflow:hidden;margin:2px 2px 6px 2px;padding:2px;text-align:center;text-decoration:none;font-size:14px;line-height:1.2;font-weight:normal;color:#000000;background:transparent}
+a.ic img{display:block;margin:0 auto 4px auto;border:0}
+a.ic span{display:block;padding:1px 2px}
+body.dark a.ic{color:#ffffff}
+a.ic:hover,a.ic:focus,body.dark a.ic:hover,body.dark a.ic:focus{background:transparent}
+a.ic:hover span,a.ic:focus span{background:#000080;color:#ffffff}
+/* txt dosyasi simgesi: uzun adlar alt satira sarilir */
+a.ic.tx{width:110px;height:122px;overflow:hidden;margin:2px 3px 6px 3px}
+a.ic.tx span{word-wrap:break-word}
+body.narrow a.ic.tx{width:100px;height:112px;margin:2px 1px 6px 1px;font-size:13px}
+div.clr{clear:both;height:0;font-size:1px;line-height:0;overflow:hidden}
+/* konu = txt dosyasi satiri */
+table.fl{width:100%;margin:0;border-collapse:collapse}
+body table.fl td{border:0;border-bottom:1px solid #c0c0c0;padding:0;background:transparent;vertical-align:middle}
+body.dark table.fl td{border-bottom:1px solid #404040}
+body table.fl td.fi{width:22px;padding:0 0 0 6px}
+body table.fl td.fn{padding:0}
+table.fl td.fn a{display:block;padding:8px 6px;font-size:15px;line-height:1.3;font-weight:normal;text-decoration:none;color:#000000}
+body.dark table.fl td.fn a{color:#ffffff}
+table.fl td.fn a:hover,table.fl td.fn a:focus,body.dark table.fl td.fn a:hover,body.dark table.fl td.fn a:focus{background:#000080;color:#ffffff}
+/* son okunan konular listesi */
+table.wl{width:100%;margin:0;border-collapse:collapse;table-layout:fixed}
+table.wl td{border:0;border-bottom:1px solid #c0c0c0;padding:2px 4px;height:24px;font-size:14px;background:transparent;color:#000000;word-wrap:break-word}
+table.wl td.wn{width:22px;padding-right:2px;color:#808080;text-align:right}
+body.dark table.wl td{border-bottom:1px solid #404040;color:#ffffff}
+body.dark table.wl td.wn{color:#a0a0a0}
+a.wbtn{display:block;width:18px;height:16px;line-height:12px;text-align:center;background:#c0c0c0;color:#000000;font-weight:bold;text-decoration:none;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+a.wbtn:hover,a.wbtn:focus{background:#c0c0c0;color:#000000}
+body.dark a.wbtn,body.dark a.wbtn:hover,body.dark a.wbtn:focus{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+
+/* icerik sayfasi penceresi: baslik cubugu (h1) + adres cubugu + beyaz belge alani */
+.xw h1{margin:0;padding:4px 70px 4px 8px;font-size:17px;line-height:1.25;background:#000080;position:relative;color:#ffffff}
+body .xw .top{margin:3px 0 0 0;padding:2px 3px;background:transparent;border:0;font-size:15px}
+.xw .main{margin:3px 0 0 0}
+
+/* ---- dar ekran (telefon): gorev cubugu sikisir ---- */
+body.narrow table.tbar td{padding:2px 1px}
+body.narrow table.tbar td.tbs{width:1%}
+body.narrow table.tbar td.tbr,body.narrow table.tbar td.tbg,body.narrow table.tbar td.tbf,body.narrow table.tbar td.tbx{display:none}
+body.narrow table.tbar a.tbtn{padding:6px 3px;font-size:12px;line-height:14px;white-space:normal;text-align:center}
+body.narrow .lbl-mhide,body.narrow .lbl-mshow{padding-left:0;background:none}
+body.narrow .xw h1{font-size:16px}
+body.narrow td.fn a{padding:9px 4px}
+
+/* sure listesi ve yapistirma alani */
+ul.sl{list-style:none;margin:6px 0;padding:0}
+ul.sl li{margin:0;padding:8px 6px;border-bottom:1px solid #c0c0c0}
+body.dark ul.sl li{border-bottom:1px solid #404040}
+.placeholder{margin:10px 0;padding:10px;border:1px dotted #000000;font-style:italic}
+body.dark .placeholder{border:1px dotted #ffffff}
+/* arapca dersleri: arapca yazi biraz buyuk; tam satirlar saga dayali */
+.ar{font-size:21px;line-height:1.5}
+span.ar{direction:rtl;unicode-bidi:embed;unicode-bidi:isolate}
+p.ar{text-align:right;direction:rtl;font-size:22px;margin:6px 0}
+td.ar{text-align:right;direction:rtl;white-space:nowrap}
+.tl{font-style:italic;color:#404040}
+body.dark .tl{color:#c0c0c0}
+/* meal: her ayet ayri kutu; aciklama (dipnot) ac/kapa (.sol/.solbtn) */
+.ayet{margin:12px 0;padding:6px 8px 8px 8px;border:2px groove #808080}
+.ayet .an{font-weight:bold;font-size:13px;color:#000080;margin:0 0 4px 0}
+body.dark .ayet .an{color:#ffff00}
+.ayet p{margin:4px 0}
+.ayet p.ar{text-align:right;direction:rtl;font-size:20px;line-height:1.6}
+.ayet .solbody p{margin:0 0 6px 0;font-size:14px}
+
+/* Icerik yapistirma yonergeleri (yesil) */
+.yapistir{color:#008000;font-weight:bold;margin:10px 0}
+body.dark .yapistir{color:#00ff00}
+
+/* ---- yerlesim: eski "yerlesim hucreleri" kurallari yukarida (Baslat menusu bolumunde) ---- */
+/* Sabit gorev cubugu + Baslat menusu: yalniz sticky destekleyen tarayicilarda (js, body.stick ekler).
+   Eski tarayicilar (BlackBerry OS 5 vb.) bu sinifi almaz, duz yapi aynen kalir. */
+body.stick div.tbw{position:static;top:0;z-index:30;padding:0;background:#008080}
+body.stick.dark div.tbw{background:#002828}
+body.stick .sidein{position:static}
+body.stick.menuonly .sidein{position:static}
+
+/* ---- yalniz yeni tarayicilar icin susler (OS 5 yok sayar; her kural ayri, biri gecersizse digerlerini etkilemez) ---- */
+::selection{background:#000080;color:#ffffff}
+::-webkit-scrollbar{width:16px;height:16px;background:#c0c0c0 url(../img/check.gif)}
+::-webkit-scrollbar-track{background:#c0c0c0 url(../img/check.gif)}
+::-webkit-scrollbar-thumb{background:#c0c0c0;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+::-webkit-scrollbar-corner{background:#c0c0c0}
+::-webkit-scrollbar-button:vertical:start:decrement{display:block;height:16px;width:16px;background:#c0c0c0 url(../img/scroll_up.gif) no-repeat}
+::-webkit-scrollbar-button:vertical:end:increment{display:block;height:16px;width:16px;background:#c0c0c0 url(../img/scroll_down.gif) no-repeat}
+
+/* ---- Satranc sayfasi (satranc.html) ---- */
+.status{margin:6px 0;padding:4px 8px;border:1px solid #808080;border-color:#808080 #ffffff #ffffff #808080;background:#c0c0c0;color:#000000;font-size:15px}
+body.dark .status{background:#2e2e2e;color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000}
+.gbtns{margin:8px 0}
+.gbtns a.solbtn{margin:0 4px 6px 0;white-space:nowrap}
+.movelist{margin:4px 0;padding:6px 8px;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080;background:#ffffff;color:#000000;font-size:15px;line-height:1.5}
+body.dark .movelist{background:#000000;color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000}
+/* tahta: 8 x 32px kare + sira numaralari; genel tablo kurallarini sifirla */
+body table.board{width:auto;margin:6px 0;border-collapse:separate;border-spacing:0;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080;background:#c0c0c0}
+body.dark table.board{background:#2e2e2e;border-color:#000000 #6b6b6b #6b6b6b #000000}
+body table.board td{width:32px;height:32px;padding:0;border:0;text-align:center;vertical-align:middle;line-height:0;font-size:1px}
+body table.board td.co{width:14px;height:auto;padding:0 2px;font-size:12px;line-height:14px;text-align:center;vertical-align:middle;color:#000000}
+body.dark table.board td.co{color:#ffffff}
+body table.board td.sq{width:32px;height:32px}
+body table.board td.l{background:#c0c0c0}
+body table.board td.d{background:#008080}
+body table.board td.lm{background:#ffff80}
+body table.board td.tg{background:#80ff80}
+body table.board td.sel{background:#ffff00}
+body table.board td.chk{background:#ff0000}
+body table.board a{display:block;width:32px;height:32px;margin:0;padding:0;font-size:1px;line-height:0;text-decoration:none;background:transparent}
+body table.board a:hover,body table.board a:focus{background:#000080}
+body table.board img{display:block;border:0;margin:0;padding:0}
+
+/* ---- ust banner + logo, alt bilgi cubugu (tablo yerlesimi; OS 5 / Symbian uyumlu) ---- */
+body table.banner{width:100%;margin:0 0 2px 0;border-collapse:separate;border-spacing:0;background:#c0c0c0;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+body.dark table.banner{background:#2e2e2e;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+body table.banner td{border:0;padding:4px 6px;vertical-align:middle;background:transparent}
+body table.banner td.blogo{width:40px;padding:6px 4px 6px 8px}
+body table.banner td.blogo img{display:block;border:0}
+body table.banner td.btext{padding:4px 8px 4px 6px}
+body table.banner a.bname{display:block;font-size:24px;line-height:1.1;font-weight:bold;color:#000080;text-decoration:none;background:transparent}
+body.dark table.banner a.bname{color:#ffff00}
+body table.banner a.bname:hover,body table.banner a.bname:focus{background:#000080;color:#ffffff}
+body.dark table.banner a.bname:hover,body.dark table.banner a.bname:focus{background:#ffff00;color:#000000}
+body table.banner div.bsub{margin:2px 0 0 0;font-size:13px;line-height:1.2;color:#000000}
+body.dark table.banner div.bsub{color:#c0c0c0}
+body table.footer{width:100%;margin:2px 0 0 0;border-collapse:separate;border-spacing:0;background:#c0c0c0;border:1px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+body.dark table.footer{background:#2e2e2e;border-color:#000000 #6b6b6b #6b6b6b #000000}
+body table.footer td{border:0;padding:4px 8px;font-size:13px;line-height:1.3;color:#000000;background:transparent;vertical-align:middle}
+body.dark table.footer td{color:#ffffff}
+body table.footer td.fr{text-align:right}
+body table.footer a{font-weight:normal}
+
+/* ---- Not Defteri gorunumu (icerik sayfalari): menu cubugu + duz beyaz sayfa, siyah metin, siyah cizgili tablo ---- */
+.npm{margin:3px 0 0 0;padding:2px 2px;background:#c0c0c0;color:#000000;font-size:14px}
+.npm span{padding:2px 8px}
+body.dark .npm{background:#2e2e2e;color:#ffffff}
+.np .main{background:#ffffff;color:#000000}
+body.dark .np .main{background:#000000;color:#ffffff}
+.np .main h2{color:#000000;border-bottom:0;font-size:19px}
+.np .main h3{text-decoration:none}
+body.dark .np .main h2{color:#ffffff}
+.np .main table{border-collapse:collapse}
+.np .main th,.np .main td{border:1px solid #000000;background:#ffffff;color:#000000;font-weight:normal}
+.np .main th{font-weight:bold}
+body.dark .np .main th,body.dark .np .main td{border:1px solid #ffffff;background:#000000;color:#ffffff}
+.np .main .note,.np .main .formula,.np .main .q{background:#ffffff;color:#000000;border:1px solid #000000;border-left:1px solid #000000}
+.np .main .note{padding-left:10px}
+body.dark .np .main .note,body.dark .np .main .formula,body.dark .np .main .q{background:#000000;color:#ffffff;border:1px solid #ffffff}
+body.dark table.tbar a#tb-start,body.dark table.tbar a#tb-start.on{color:#ffff00}
+table.tbar a#tb-start.on{color:#000080}
+
+/* dar ekran (telefon): menu acilinca sayfanin yarisini kaplar, icerik yaninda kalir */
+body.narrow table.layout td.side{width:50%;padding:0 2px 0 0}
+body.narrow a.smi{padding:15px 4px 15px 46px;font-size:13px;line-height:17px}
+body.narrow table.smt a.smi,body.narrow table.smt a.smi:hover,body.narrow table.smt a.smi:focus,body.narrow table.smt a.smi.cur{background-position:6px 50%}
+body.narrow span.sar{margin:6px 2px 0 0}
+body.narrow a.smi.prof{padding-top:16px;padding-bottom:16px}
+/* dar ekranda menu yari genislikteyken pencereler sigsin */
+body.narrow .xw{margin-left:0 !important}
+body.narrow td.xal{display:none}
+body.narrow td.xau a.xbtn{padding:4px 6px;font-size:13px}
+body.narrow table.layout td.content{padding-left:0}
+body.narrow a.ic.tx{width:76px;font-size:12px;margin:2px 0 6px 0}
+body.narrow .xbd{padding:3px}
+body.narrow .xw h1{padding-right:70px}
+
+body table.layout td.content{padding-top:4px}
+
+/* Android (dar ekran): menu yukaridan asagi acilir, sayfa menunun altinda gorunmeye devam eder.
+   Eski telefonlarda (BB OS 5, Symbian) menu sayfanin yarisini kaplar, icerik yaninda kalir. */
+body.narrow.andr table.layout,body.narrow.andr table.layout>tbody,body.narrow.andr table.layout>tbody>tr,body.narrow.andr table.layout>tbody>tr>td.side,body.narrow.andr table.layout>tbody>tr>td.content{display:block;width:100%}
+body.narrow.andr table.layout td.side{padding:0 0 4px 0}
+body.narrow.andr.nomenu table.layout td.side{display:none}
+body.narrow.andr table.layout td.content{padding-top:0}
+body.narrow.andr a.smi{padding:16px 6px 16px 50px;font-size:15px}
+
+/* ---- gorev cubugu sekmeleri (son acilan konular) ---- */
+table.tbar table.tabs{width:auto;margin:0;border-collapse:separate;border-spacing:0;table-layout:auto}
+body table.tbar table.tabs td{padding:0 3px 0 0;border:0;background:transparent}
+table.tbar a.tab{padding:11px 6px;white-space:nowrap}
+table.tbar a.tab img{vertical-align:middle;margin:0 6px 0 0;border:0}
+table.tbar a.tab.on{font-weight:bold;background:#c0c0c0 url(../img/check.gif);color:#000000;border-color:#404040 #ffffff #ffffff #404040}
+body.dark table.tbar a.tab.on{background:#1a1a1a;color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000}
+
+/* ---- icerik penceresi: kucult / kapat dugmeleri (baslik cubugunda) ---- */
+.hbt{position:absolute;right:3px;top:50%;margin-top:-10px;font-size:13px;line-height:12px}
+.hbt a.wbtn{float:left;margin:0 0 0 2px;font-size:13px}
+.xw.min .main,.xw.min .npm{display:none}
+body.narrow table.tbar a.tab{white-space:nowrap;text-align:left;padding:6px 3px;font-size:12px}
+body.narrow table.tbar a.tab img{margin-right:2px}
+body.narrow table.tbar table.tabs td{padding-right:2px}
+body.narrow table.tbar td.tbb{padding:2px 1px}
+
+/* satranc tahtasi: kucuk ekranda (320 px) 28 px kare */
+body.bsm table.board{margin:4px 0;border-width:1px}
+body.bsm table.board td.co{width:10px;padding:0 1px;font-size:11px;line-height:12px}
+body.b28 table.board td.sq,body.b28 table.board a{width:28px;height:28px}
+body.b24 table.board td.sq,body.b24 table.board a{width:24px;height:24px}
+body.b20 table.board td.sq,body.b20 table.board a{width:20px;height:20px}
+body.b24 table.board td.co,body.b20 table.board td.co{width:10px;padding:0 1px;font-size:11px;line-height:12px}
+
+/* ---- Bilardo (bilardo.html): toplar/ceplar <img>, canvas yok ---- */
+div.poolbox{margin:4px 0 6px 0;padding:10px 12px}
+div.pool{position:relative;margin:0;border:6px solid #804000;border-color:#b06820 #603000 #603000 #b06820;background:#008000;overflow:visible}
+div.pool img{position:absolute;display:block;border:0;margin:0;padding:0}
+
+/* tam ekran dugmesi (_ ile X arasinda): kutu simgesi css ile cizilir */
+a.wmx{position:relative;overflow:hidden}
+a.wmx span{position:absolute;display:block;border:1px solid #000000;border-top-width:2px;background:#c0c0c0;font-size:0;line-height:0}
+a.wmx span.mx{left:4px;top:3px;width:6px;height:5px}
+a.wmx span.mr1,a.wmx span.mr2{display:none;width:5px;height:3px}
+a.wmx span.mr1{left:7px;top:2px}
+a.wmx span.mr2{left:3px;top:5px}
+body.full a.wmx span.mx{display:none}
+body.full a.wmx span.mr1,body.full a.wmx span.mr2{display:block}
+body.dark a.wmx span{border-color:#ffffff;background:#2e2e2e}
+/* tam ekran kipi */
+body.full div.tbw,body.full table.footer,body.full .xin{display:none !important}
+body.full table.layout td.side{display:none !important}
+body.full table.layout td.content{width:100%;padding:0 !important}
+body.full .cw{margin-left:0 !important}
+
+body table.board td.l{background:#c0c0c0}
+
+/* ---- Piksel sanat (piksel.html) ---- */
+body table.pv{width:auto;margin:6px 0;border-collapse:separate;border-spacing:1px;border:3px solid #808080;border-color:#808080 #ffffff #ffffff #808080;background:#808080}
+body table.pv td{width:auto;height:auto;padding:0;border:0;background:#808080;line-height:0;font-size:1px}
+body table.pv td.cur{padding:2px;background:#ff00ff}
+body table.pv a,body table.pal a{display:block;margin:0;padding:0;border:0;background:transparent;line-height:0;font-size:1px;text-decoration:none}
+body table.pv img,body table.pal img{display:block;border:0;margin:0;padding:0}
+body table.pal{width:auto;margin:6px 0;border-collapse:separate;border-spacing:2px;border:0;background:transparent}
+body table.pal td{width:auto;height:auto;padding:2px;border:0;background:#808080;line-height:0;font-size:1px}
+body table.pal td.sel{background:#ff00ff}
+.pxcol{border:1px solid #000000;vertical-align:middle}
+/* oyun alani: iz topu orta tusu icin buyuk baglanti (gorunumu bozma) */
+body a.padlink,body a.padlink:hover,body a.padlink:focus{display:inline-block;background:transparent;color:inherit;text-decoration:none;border:0;font-weight:normal}
+body a.padlink:focus{outline:2px dotted #ff0000}
+a.padlink img{border:0}
+/* namaz takvimi */
+table.nsel{width:auto;margin:6px 0;border:0}
+table.nsel td{border:0;padding:2px 4px;background:transparent}
+table.ntab1{width:auto;margin:4px 0}
+td.nt{font-weight:bold;font-size:17px;text-align:center}
+div#ntum{overflow:auto}
+table.ntab{width:auto;font-size:12px;margin:6px 0}
+table.ntab th,table.ntab td{padding:2px 4px;text-align:center}
+table.ntab tr.sel td{background:#000080;color:#ffffff}
+table.ntab tr.sel td a{color:#ffffff}
+body.dark table.ntab tr.sel td{background:#ffff00;color:#000000}
+body.dark table.ntab tr.sel td a{color:#000000}
+
+
+/* dar ekran (320 px): icerik tablolari ve sayfa kenar boslugu */
+body.narrow table.ct th,body.narrow table.ct td{padding:3px 3px;font-size:13px;line-height:1.3;word-wrap:break-word}
+body.narrow .main{padding-left:5px;padding-right:5px}
+
+/* sigmayan genis tablolar: sabit yerlesim, sutunlar esit paylasir, kelimeler gerekirse bolunur (sayfayi genisletmez) */
+body.narrow table.cf{table-layout:fixed;width:100%}
+body.narrow table.cf th,body.narrow table.cf td{padding:2px 2px;font-size:12px;line-height:1.25;word-wrap:break-word}
+body.narrow li,body.narrow p{word-wrap:break-word}
+
+/* namaz takvimi aylik tablo (9 sutun): dar ekranda sabit yerlesim, kucuk yazi */
+body.narrow table.ntab{table-layout:fixed;width:100%;font-size:10px}
+body.narrow table.ntab th,body.narrow table.ntab td{padding:1px 0;font-size:10px;line-height:1.2;word-wrap:break-word}
+body.narrow table.ntab th{font-size:9px}
+body.narrow h1,body.narrow h2,body.narrow h3,body.narrow .main li,body.narrow .main div{word-wrap:break-word}
+
+/* WordPad: dar ekranda (BB Curve 9300 vb.) sayfa sagiya tasmasin */
+body.wpbody table.layout{table-layout:fixed}
+body.wpbody .main{overflow:hidden;word-wrap:break-word}
+.wpad{width:100%;overflow:hidden}
+.wpad .gbtns a.solbtn{white-space:normal;margin:0 3px 5px 0;padding:4px 8px}
+.wpad #wout a.solbtn{word-wrap:break-word}
+.wpad .wpr{margin:6px 0}
+.wpad .wpr input{max-width:60%}
+.wpad .wpbox{width:100%;overflow:hidden}
+.wpad textarea{margin:0;overflow:auto;max-width:100%}
+.wpad .wpopen input{max-width:98%}
+.wpad .status,.wpad .note{word-wrap:break-word}
+
+/* okuma ilerlemesi: Win95 ilerleme cubugu + "Okudum" kutusu */
+div.pbo{width:100px;height:12px;padding:1px;overflow:hidden;background:#ffffff;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+div.pbi{height:12px;overflow:hidden;background:url(../img/pb.gif) repeat-x 0 0}
+body.dark div.pbo{background:#000000;border-color:#000000 #6b6b6b #6b6b6b #000000}
+body.dark div.pbi{background-image:url(../img/pbd.gif)}
+table.okst{width:100%;margin:0;border-collapse:collapse}
+body table.okst td{border:0;padding:1px 3px;vertical-align:middle;background:transparent;font-size:13px;line-height:1.3;color:#000000}
+body.dark table.okst td{color:#ffffff}
+body table.okst td.okb{width:1%;white-space:nowrap}
+body table.okst td.okr{text-align:right;white-space:nowrap}
+.okst{margin:6px 0 0 0;padding:3px 4px}
+a.okck{display:block;padding:2px 0;color:#000000;text-decoration:none;font-size:14px}
+body.dark a.okck{color:#ffffff}
+a.okck:hover,a.okck:focus,body.dark a.okck:hover,body.dark a.okck:focus{background:transparent;color:#000000;text-decoration:underline}
+body.dark a.okck:hover,body.dark a.okck:focus{color:#ffffff}
+a.okck span.cb{float:left;width:9px;height:9px;margin:0 6px 0 0;background:#ffffff;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+body.dark a.okck span.cb{background:#000000;border-color:#000000 #6b6b6b #6b6b6b #000000}
+a.okck.on span.cb{background:#ffffff url(../img/ck.gif) no-repeat 0 0}
+body.dark a.okck.on span.cb{background:#000000 url(../img/ckd.gif) no-repeat 0 0}
+.xw.min .okst{display:none}
+table.pgt{width:100%;margin:0;border-collapse:collapse}
+body table.pgt td,body table.pgt th{border:0;border-bottom:1px solid #c0c0c0;padding:3px 4px;font-size:14px;line-height:1.25;background:transparent;color:#000000;font-weight:normal;text-align:left;vertical-align:middle}
+body table.pgt th{font-weight:bold;background:#c0c0c0;border:1px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff;padding:2px 4px}
+body.dark table.pgt td{color:#ffffff;border-bottom-color:#404040}
+body.dark table.pgt th{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+body table.pgt td.pgb{width:1%;white-space:nowrap}
+body table.pgt td.pgp{width:1%;white-space:nowrap;text-align:right}
+body table.pgt tr.pgtot td{font-weight:bold;border-bottom:0}
+body.narrow table.pgt td,body.narrow table.pgt th{padding:3px 2px;font-size:13px}
+a.ic.rd span{font-weight:bold}
+a.ic span img.ckm{display:inline;float:none;margin:0 3px 0 0;border:0}
+
+body table.pgt tr.pgsec td{font-weight:bold;background:#c0c0c0;border-bottom:1px solid #808080}
+body.dark table.pgt tr.pgsec td{background:#2e2e2e}
+.ktc{margin:8px 0;padding:6px;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080;background:#ffffff;color:#000000}
+body.dark .ktc{background:#000000;color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000}
+.ktc b.ktn{font-size:16px}
+.ktc .ktm{margin:4px 0;font-size:14px}
+.ktc input.ktp{width:60px}
+.ktf{margin:8px 0}
+.ktf p{margin:6px 0}
+.ktf input.kti{width:90%;max-width:90%}
+.ktf input.ktnum{width:80px}
+.ktx textarea{width:94%;max-width:100%;margin:0}
+
+/* ---- Zihin Yarisi (js/oyun/oyun.js) ---- */
+.oyw{margin:6px 0}
+.oyhead{margin:6px 0 10px 0;padding:6px 10px;background:#000080;color:#ffffff;border:2px solid #808080;border-color:#ffffff #404040 #404040 #ffffff;font-size:16px}
+.oyhead small{color:#c0c0c0}
+body.dark .oyhead{background:#00005a}
+.oymods{width:100%;margin:6px 0}
+.oymods td{padding:5px 6px;vertical-align:middle;border:0}
+a.oybig{display:inline-block;min-width:110px;text-align:center;font-weight:bold;padding:7px 12px;margin:2px 0}
+.oyhub a.oybig{margin:0 6px 8px 0}
+.oytip{margin:8px 0;font-size:13px;color:#404040}
+body.dark .oytip{color:#c0c0c0}
+.oyinfo{width:100%;margin:4px 0 8px 0;border-collapse:separate;border-spacing:4px}
+.oyinfo td{width:33%;text-align:center;padding:4px;background:#c0c0c0;color:#000000;font-size:12px;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+.oyinfo td b{font-size:20px}
+body.dark .oyinfo td{background:#2e2e2e;color:#ffffff;border-color:#000000 #6b6b6b #6b6b6b #000000}
+.oyplus{color:#008000;font-weight:bold}
+.oyh{color:#c00000;font-size:20px}
+.oyh0{color:#808080}
+.oypb{height:16px;padding:2px;background:#ffffff;border:2px solid #808080;border-color:#808080 #ffffff #ffffff #808080}
+.oybi{height:16px;background:url(../img/pb.gif) repeat-x 0 0;background-color:#000080}
+.oybi.oylow{background:#c00000}
+.oytime{text-align:right;font-size:12px;margin:1px 0 6px 0}
+.oyq{margin:8px 0 10px 0;padding:12px 10px;font-size:19px;line-height:1.35;font-weight:bold;background:#ffffe1;color:#000000;border:1px solid #000000}
+body.dark .oyq{background:#1e1e1e;color:#ffffff;border-color:#808080}
+.oyopts{margin:0 0 8px 0}
+a.oyopt{display:block;margin:0 0 6px 0;padding:9px 10px;font-size:16px;line-height:1.3;text-decoration:none;background:#c0c0c0;color:#000000;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff}
+a.oyopt:hover,a.oyopt:focus{background:#000080;color:#ffffff}
+a.oyopt:active{border-color:#404040 #ffffff #ffffff #404040}
+a.oyopt.oyok{background:#008000;color:#ffffff}
+a.oyopt.oybad{background:#c00000;color:#ffffff}
+.oyn{display:inline-block;width:20px;margin:0 8px 0 0;text-align:center;background:#ffffff;color:#000000;border:1px solid #808080;font-weight:bold}
+body.dark a.oyopt{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}
+body.dark a.oyopt:hover,body.dark a.oyopt:focus{background:#ffff00;color:#000000}
+body.dark a.oyopt.oyok{background:#008000;color:#ffffff}
+body.dark a.oyopt.oybad{background:#c00000;color:#ffffff}
+/* konu sayfalarindaki oyun dugmesi */
+.oyna{margin:18px 0 0 0;padding:8px;border:2px groove #808080}
+.oyna a.solbtn{font-weight:bold}
+.oyna small{display:block;margin-top:4px}
+/* Oyun Merkezi */
+.oycards{width:100%;margin:6px 0;border-collapse:separate;border-spacing:0 6px}
+.oycards td{padding:8px;vertical-align:middle;background:#c0c0c0;color:#000000;border:0;border-top:2px solid #ffffff;border-bottom:2px solid #404040}
+.oycards td.oyic{width:40px;text-align:center;border-left:2px solid #ffffff}
+.oycards td.oygo{width:70px;text-align:right;border-right:2px solid #404040}
+body.dark .oycards td{background:#2e2e2e;color:#ffffff;border-top-color:#6b6b6b;border-bottom-color:#000000}
+.oyhead a.oyback{color:#ffff00}
+/* Premium kilidi */
+.prembox{margin:10px 0;border:2px solid #ffffff;border-color:#ffffff #404040 #404040 #ffffff;background:#c0c0c0;color:#000000}
+.premt{padding:4px 8px;background:#000080;color:#ffffff;font-weight:bold}
+.premb{padding:8px 10px}
+.premb p{margin:4px 0 8px 0}
+a.solbtn.prembuy{font-weight:bold}
+.premtag{display:inline-block;margin-left:6px;padding:0 4px;font-size:11px;background:#ffff00;color:#000000;border:1px solid #808080}
+body.dark .prembox{background:#2e2e2e;color:#ffffff;border-color:#6b6b6b #000000 #000000 #6b6b6b}

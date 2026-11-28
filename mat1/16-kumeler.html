@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kümeler | TYT Matematik</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<script type="text/javascript" src="../js/theme.js"></script>
+<div class="tbw"><table class="tbar" cellspacing="0" cellpadding="0"><tr><td class="tbs"><a href="#" id="tb-menu" class="tbtn" onclick="return toggleMenu();"><span class="lbl-mhide">Men&uuml;</span><span class="lbl-mshow">Men&uuml;</span></a></td><td class="tbg"><div class="grip"></div></td><td class="tbb" id="tb-tabs">&nbsp;</td><td class="tbs"><a href="../index.html" id="tb-start" class="tbtn" title="Anasayfa"><span class="lbl-home">&nbsp;</span></a></td><td class="tbs"><a href="#" id="tb-theme" class="tbtn" title="Gece / g&uuml;nd&uuml;z modu" onclick="return toggleTheme();"><span class="lbl-night">&nbsp;</span><span class="lbl-day">&nbsp;</span></a></td><td class="tbr"><div class="tray"><span id="clock">&nbsp;</span></div></td></tr></table></div>
+<table class="layout"><tr><td class="side" id="side"></td><td class="content">
+<div class="xw cw">
+<a name="top"></a>
+<h1>17. Kümeler</h1>
+<div class="top" id="addr"><a href="../index.html">← Konu listesi</a></div>
+<div class="main">
+
+<h2>Temel kavramlar</h2>
+<p>Küme, neyin içinde olup neyin olmadığı kesin belli olan nesneler topluluğudur. Eleman sayısı s(A) ile gösterilir.</p>
+<table>
+<tr><th>Simge</th><th>Okunuşu</th></tr>
+<tr><td>x ∈ A</td><td>x, A'nın elemanıdır</td></tr>
+<tr><td>x ∉ A</td><td>x, A'nın elemanı değildir</td></tr>
+<tr><td>A ⊂ B</td><td>A, B'nin alt kümesidir (A'nın her elemanı B'de de var)</td></tr>
+<tr><td>∅</td><td>Boş küme, her kümenin alt kümesidir</td></tr>
+</table>
+<div class="note"><b>Dikkat:</b> ∅ ile {∅} aynı şey değildir. {∅}, içinde bir eleman (boş küme) olan kümedir, s({∅}) = 1.</div>
+
+<h2>Alt küme sayısı neden 2ⁿ?</h2>
+<p>n elemanlı bir kümenin alt kümesini yapmak için her eleman için "alırım / almam" diye 2 seçenek vardır. Seçimler birbirinden bağımsız olduğundan toplam 2·2·…·2 = <b>2ⁿ</b> alt küme çıkar (boş küme ve kümenin kendisi dahil).</p>
+<ul>
+<li>Alt küme sayısı: <b>2ⁿ</b></li>
+<li>Öz alt küme sayısı (kendisi hariç): <b>2ⁿ – 1</b></li>
+<li>Belirli r elemanı içeren alt küme sayısı: <b>2ⁿ⁻ʳ</b> (o elemanların seçimi sabit, kalanlar serbest)</li>
+</ul>
+
+<h2>İşlemler</h2>
+<ul>
+<li><b>Birleşim A ∪ B:</b> A'da veya B'de olanlar.</li>
+<li><b>Kesişim A ∩ B:</b> Hem A'da hem B'de olanlar. Kesişimi boş olan kümelere ayrık küme denir.</li>
+<li><b>Fark A – B:</b> A'da olup B'de olmayanlar.</li>
+<li><b>Tümleyen A′:</b> Evrensel kümede olup A'da olmayanlar.</li>
+</ul>
+
+<h2>Eleman sayısı formülü</h2>
+<div class="formula">s(A ∪ B) = s(A) + s(B) – s(A ∩ B)</div>
+<p>Neden çıkarıyoruz? s(A) + s(B) toplarken ortak elemanları (kesişimi) <b>iki kez</b> saydık. Bir kez fazlasını çıkarıyoruz.</p>
+<p>Ayrıca: s(A – B) = s(A) – s(A ∩ B). Soru karışıksa Venn şeması çizip bölgelere sayıları yazın; kesişimden başlayarak dışa doğru doldurun.</p>
+
+
+<h2>Kısa özet</h2>
+<p>Bu ünite, temel tanımı, işlem mantığını ve soru çözümünün ana fikrini bir arada kullanarak güvenli bir yaklaşım geliştirmeyi hedefler. Soruda verilen bilgiyi doğru okuma, uygun kuralı seçme ve sonucu kontrol etme becerisi burada en kritik aşamadır. Temel kavramları unutmadan, işlem basamaklarını düzenli uygulamak hem hız hem de doğruluk sağlar.</p>
+
+<h2>Sık yapılan hatalar</h2>
+<ul>
+<li>Verilen bilgiyi gereksiz yere değiştirerek soru cümlesini bozmamak.</li>
+<li>İşlem sırasını veya işaret kurallarını karıştırmak.</li>
+<li>Bulunan sonucu kontrol etmeden doğrudan yazmak.</li>
+</ul>
+
+<h2>Örnek sorular</h2>
+
+<div class="q"><p><b>Soru 1.</b> A = {1, 2, 3, 4} kümesinin kaç alt kümesi, kaç öz alt kümesi vardır?</p>
+<div class="sol"><a href="#" class="solbtn" onclick="return tg(this);"><span class="s1">Çözümü göster</span><span class="s2">Çözümü gizle</span></a><div class="solbody">s(A) = 4 → alt küme sayısı 2⁴ = <span class="ans">16</span>, öz alt küme sayısı 16 – 1 = <span class="ans">15</span>.</div></div></div>
+
+<div class="q"><p><b>Soru 2.</b> s(A) = 12, s(B) = 9 ve s(A ∩ B) = 4 ise s(A ∪ B) kaçtır?</p>
+<div class="sol"><a href="#" class="solbtn" onclick="return tg(this);"><span class="s1">Çözümü göster</span><span class="s2">Çözümü gizle</span></a><div class="solbody">12 + 9 – 4 = <span class="ans">17</span>.</div></div></div>
+
+<div class="q"><p><b>Soru 3.</b> 30 kişilik bir sınıfta 18 kişi İngilizce, 15 kişi Almanca biliyor, 5 kişi hiçbirini bilmiyor. Her ikisini de bilen kaç kişi vardır?</p>
+<div class="sol"><a href="#" class="solbtn" onclick="return tg(this);"><span class="s1">Çözümü göster</span><span class="s2">Çözümü gizle</span></a><div class="solbody">En az birini bilen 30 – 5 = 25 kişi. 18 + 15 – x = 25 → x = <span class="ans">8</span>.</div></div></div>
+
+<div class="q"><p><b>Soru 4.</b> A = {a, b, c, d, e} kümesinin a elemanını içeren fakat b elemanını içermeyen kaç alt kümesi vardır?</p>
+<div class="sol"><a href="#" class="solbtn" onclick="return tg(this);"><span class="s1">Çözümü göster</span><span class="s2">Çözümü gizle</span></a><div class="solbody">a alınır, b alınmaz (ikisinin durumu sabit). Kalan 3 eleman serbest: 2³ = <span class="ans">8</span>.</div></div></div>
+
+<div class="oyna"><a class="solbtn" href="../oyun.html?d=mat&amp;k=mat1%2F16-kumeler.html">&#9654; Zihin Yar&#305;&#351;&#305;: bu konuyu oyna</a><small>H&#305;zl&#305; sorularla konuyu peki&#351;tir; s&uuml;re, seri ve rekor tutulur.</small></div>
+<div class="pager"><a href="44-problemler-4-grafik-ve-sayisal-mantik.html">← Problemler IV: Grafik, Tablo ve Sayısal Mantık</a><a href="17-mantik.html">Sonraki: Mantık →</a></div>
+<p class="totop"><a href="#top">&uarr; Ba&#351;a d&ouml;n</a></p>
+</div>
+</div>
+</td></tr></table>
+<table class="footer" cellspacing="0" cellpadding="0"><tr><td><b>ikra blog</b> &middot; Konu anlat&#305;mlar&#305; ve okumalar</td><td class="fr"><a href="../index.html">Ana sayfa</a> &middot; <a href="#top">Ba&#351;a d&ouml;n</a></td></tr></table>
+<script type="text/javascript" src="../js/menu.js"></script>
+<script type="text/javascript">initMenu('../');</script>
+</body>
+</html>

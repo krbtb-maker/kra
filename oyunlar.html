@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyun Merkezi | Oyunlar</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script type="text/javascript" src="js/theme.js"></script>
+<div class="tbw"><table class="tbar" cellspacing="0" cellpadding="0"><tr><td class="tbs"><a href="#" id="tb-menu" class="tbtn" onclick="return toggleMenu();"><span class="lbl-mhide">Men&uuml;</span><span class="lbl-mshow">Men&uuml;</span></a></td><td class="tbg"><div class="grip"></div></td><td class="tbb" id="tb-tabs">&nbsp;</td><td class="tbs"><a href="index.html" id="tb-start" class="tbtn" title="Anasayfa"><span class="lbl-home">&nbsp;</span></a></td><td class="tbs"><a href="#" id="tb-theme" class="tbtn" title="Gece / g&uuml;nd&uuml;z modu" onclick="return toggleTheme();"><span class="lbl-night">&nbsp;</span><span class="lbl-day">&nbsp;</span></a></td><td class="tbr"><div class="tray"><span id="clock">&nbsp;</span></div></td></tr></table></div>
+<table class="layout"><tr><td class="side" id="side"></td><td class="content">
+<div class="xw cw">
+<a name="top"></a>
+<h1>Oyun Merkezi</h1>
+<div class="top" id="addr"><a href="index.html">&larr; Konu listesi</a></div>
+<div class="main">
+
+<div class="oyhead"><b>Oyun Merkezi</b><br><small>Win95 masa&uuml;st&uuml; oyunlar&#305; &middot; eski telefonlarda da &ccedil;al&#305;&#351;&#305;r</small></div>
+<div id="premust"></div>
+<div class="note" id="gunun">&nbsp;</div>
+<table class="oycards" cellspacing="0" cellpadding="0">
+<tr><td class="oyic"><a href="oyun.html"><img src="img/big_game.gif" width="32" height="32" alt=""></a></td><td><b>Zihin Yar&#305;&#351;&#305;</b><span class="premtag">Premium</span><br><small>M&uuml;fredat&#305;n 247 konusu i&ccedil;in h&#305;zl&#305; soru yar&#305;&#351;&#305;: matematikte zihinden i&#351;lem, di&#287;er derslerde bilgi. S&uuml;re, seri, can ve rekor.</small></td><td class="oygo"><a class="solbtn" href="oyun.html">Oyna</a></td></tr>
+<tr><td class="oyic"><a href="satranc.html"><img src="img/big_exe.gif" width="32" height="32" alt=""></a></td><td><b>Satran&ccedil;</b><span class="premtag">Premium</span><br><small>Bota kar&#351;&#305; satran&ccedil;; seviye ve renk se&ccedil;imi.</small></td><td class="oygo"><a class="solbtn" href="satranc.html">Oyna</a></td></tr>
+<tr><td class="oyic"><a href="dama.html"><img src="img/big_exe.gif" width="32" height="32" alt=""></a></td><td><b>Dama</b><span class="premtag">Premium</span><br><small>T&uuml;rk daması; bota kar&#351;&#305;, geri alma ve tahta boyu se&ccedil;imi.</small></td><td class="oygo"><a class="solbtn" href="dama.html">Oyna</a></td></tr>
+<tr><td class="oyic"><a href="bilardo.html"><img src="img/big_exe.gif" width="32" height="32" alt=""></a></td><td><b>Bilardo</b><span class="premtag">Premium</span><br><small>T&uuml;m toplar&#305; deliklere sok; ni&#351;an al ve vur.</small></td><td class="oygo"><a class="solbtn" href="bilardo.html">Oyna</a></td></tr>
+</table>
+
+</div>
+</div>
+</td></tr></table>
+<table class="footer" cellspacing="0" cellpadding="0"><tr><td><b>ikra blog</b> &middot; Konu anlat&#305;mlar&#305; ve okumalar</td><td class="fr"><a href="index.html">Ana sayfa</a> &middot; <a href="#top">Ba&#351;a d&ouml;n</a></td></tr></table>
+<script type="text/javascript" src="js/menu.js"></script>
+<script type="text/javascript">initMenu('');</script>
+<script type="text/javascript">
+(function () {
+  var D = [['mat', 'Matematik'], ['fizik', 'Fizik'], ['kimya', 'Kimya'], ['biyoloji', 'Biyoloji'], ['tarih', 'Tarih'], ['cografya', 'Co&#287;rafya'], ['ingilizce', '&#304;ngilizce'], ['edebiyat', 'Edebiyat'], ['turkce', 'T&uuml;rk&ccedil;e'], ['felsefe', 'Felsefe'], ['din', 'Din K&uuml;lt&uuml;r&uuml;']];
+  var d = new Date(), i = (d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) % D.length, e = document.getElementById('gunun');
+  if (e) { e.innerHTML = '<b>G&uuml;n&uuml;n meydan okumas&#305;:</b> ' + D[i][1] + ' kar&#305;&#351;&#305;k &middot; <a href="oyun.html?d=' + D[i][0] + '&amp;k=*">hemen oyna &raquo;</a>'; }
+})();
+</script>
+<script type="text/javascript">if (!premOk()) { document.getElementById('premust').innerHTML = premBox('Oyunlar'); }</script>
+</body>
+</html>
